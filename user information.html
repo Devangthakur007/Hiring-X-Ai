@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Questions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #0b0705;
+            color: #e6c9a8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 520px;
+            background: #140d09;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 0 35px rgba(200, 155, 109, 0.45);
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #c89b6d;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            background: #0e0906;
+            border: 1px solid #5a3a22;
+            border-radius: 14px;
+            padding: 14px;
+            color: #f1d8b8;
+            resize: none;
+            outline: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        textarea::placeholder {
+            color: #a88464;
+        }
+
+        textarea:focus {
+            border-color: #c89b6d;
+            box-shadow: 0 0 12px #6b3e1e;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: #c89b6d;
+            border: none;
+            border-radius: 30px;
+            color: #2b1a10;
+            font-size: 15px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(200, 155, 109, 0.7);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ddb892;
+            box-shadow: 0 0 35px rgba(200, 155, 109, 1);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .progress {
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: #b08968;
+            letter-spacing: 2px;
+        }
+
+        /* Next button on completion */
+        .next-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 26px;
+            background: #c89b6d;
+            border: none;
+            border-radius: 25px;
+            color: #2b1a10;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(200, 155, 109, 0.7);
+            transition: 0.3s;
+        }
+
+        .next-btn:hover {
+            background: #ddb892;
+            box-shadow: 0 0 30px rgba(200, 155, 109, 1);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <div class="progress" id="progress">QUESTION 1 OF 3</div>
+    <h2 id="question"></h2>
+
+    <textarea id="answer" placeholder="Type your answer here..."></textarea>
+
+    <button class="btn" onclick="nextQuestion()">NEXT</button>
+</div>
+
+<script>
+    const questions = [
+        "What is the job role you are interviewing for?",
+        "How many years of experience do you have?",
+        "Why should we choose you?"
+    ];
+
+    let current = 0;
+    const answers = [];
+
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+    const progressEl = document.getElementById("progress");
+    const container = document.getElementById("container");
+
+    function loadQuestion() {
+        questionEl.textContent = questions[current];
+        answerEl.value = "";
+        progressEl.textContent = `QUESTION ${current + 1} OF ${questions.length}`;
+    }
+
+    function nextQuestion() {
+        if (answerEl.value.trim() === "") {
+            alert("Please enter your answer before proceeding.");
+            return;
+        }
+
+        answers[current] = answerEl.value;
+        current++;
+
+        if (current < questions.length) {
+            loadQuestion();
+        } else {
+            showCompletion();
+        }
+    }
+
+    function showCompletion() {
+        container.innerHTML = `
+            <h2>THANK YOU FOR YOUR INFORMATION</h2>
+            <p style="margin-top:20px; color:#ddb892;">
+                Our AI will analyze your answers.
+            </p>
+            <button class="next-btn" onclick="goNextPage()">NEXT</button>
+        `;
+    }
+
+    function goNextPage() {
+        window.location.href = "agent.html"; // change page name if needed
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
